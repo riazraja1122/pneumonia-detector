@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Pneumonia Detection{% endblock %}</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0f1e;
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════
+       NAVBAR
+    ══════════════════════════════ */
+    .main-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      background: rgba(10, 15, 30, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .main-nav.scrolled {
+      background: rgba(10, 15, 30, 0.92);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Brand */
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid rgba(0, 180, 216, 0.35);
+      box-shadow: 0 0 14px rgba(0, 180, 216, 0.2);
+      transition: box-shadow 0.3s;
+    }
+
+    .nav-brand:hover .nav-brand-logo {
+      box-shadow: 0 0 22px rgba(0, 180, 216, 0.45);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #00b4d8, #90e0ef);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 4px;
+    }
+
+    .nav-links li a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: color 0.25s, background 0.25s;
+    }
+
+    .nav-links li a i {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 20px;
+      height: 2px;
+      background: linear-gradient(90deg, #00b4d8, #90e0ef);
+      border-radius: 2px;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-links li a:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .nav-links li a.active {
+      color: #00b4d8;
+      background: rgba(0, 180, 216, 0.1);
+    }
+
+    .nav-links li a.active::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    /* CTA Button */
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      color: #fff !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.25s, box-shadow 0.25s, transform 0.2s;
+      box-shadow: 0 4px 18px rgba(0, 180, 216, 0.3);
+      margin-left: 10px;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+      box-shadow: 0 6px 24px rgba(0, 180, 216, 0.45);
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #0077b6, #00b4d8) !important;
+      color: #fff !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* Hamburger (mobile) */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* Mobile Menu */
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(10, 15, 30, 0.97);
+        padding: 16px 20px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        gap: 4px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links li a {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .nav-cta {
+        width: 100%;
+        justify-content: center;
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="main-nav" id="mainNav">
+  <div class="nav-inner">
+
+    <!-- Brand -->
+    <a class="nav-brand" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='image/logo.jfif') }}" alt="Logo" class="nav-brand-logo">
+      <div class="brand-text">
+        <span class="brand-name">PneumoDetect</span>
+        <span class="brand-sub">AI Diagnostics</span>
+      </div>
+    </a>
+
+    <!-- Hamburger -->
+    <div class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </div>
+
+    <!-- Links -->
+    <ul class="nav-links" id="navLinks">
+      <li>
+        <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' else '' }}">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('symptoms') }}" class="{{ 'active' if request.endpoint == 'symptoms' else '' }}">
+          <i class="fa-solid fa-stethoscope"></i> Symptoms &amp; Causes
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' else '' }}">
+          <i class="fa-solid fa-circle-info"></i> About Us
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('home') }}" class="nav-cta">
+          <i class="fa-solid fa-magnifying-glass"></i> Detect Now
+        </a>
+      </li>
+    </ul>
+
+  </div>
+</nav>
+
+<body>
+  {% block content %}
+  {# Template inserted here #}
+  {% endblock %}
+</body>
+
+<script>
+  // Scroll shadow
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile toggle
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+</script>
+
+</html>

@@ -1,0 +1,502 @@
+{% extends "base.html" %}
+{%block title%} About Us {% endblock %}
+
+{% block content %}
+
+<!-- Google Fonts -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+  rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0f1e;
+  }
+
+  /* ── Hero ── */
+  .about-hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, rgba(10, 15, 30, 0.85) 0%, rgba(0, 80, 120, 0.65) 100%),
+    url('{{ image_path }}') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(0, 180, 216, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 180, 216, 0.18);
+    border: 1px solid rgba(0, 180, 216, 0.4);
+    border-radius: 50px;
+    padding: 6px 18px;
+    color: #00b4d8;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, #00b4d8, #90e0ef);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+    max-width: 620px;
+    margin-bottom: 40px;
+  }
+
+  /* ── Stat Pills ── */
+  .stat-pill {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 18px 28px;
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .stat-pill:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 180, 216, 0.5);
+  }
+
+  .stat-pill .num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #00b4d8;
+  }
+
+  .stat-pill .lbl {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* ── Section Common ── */
+  .about-section {
+    padding: 90px 0;
+    background: #0a0f1e;
+  }
+
+  .about-section.alt-bg {
+    background: #0d1526;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #00b4d8;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ── Glass Cards ── */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 32px 28px;
+    backdrop-filter: blur(14px);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 180, 216, 0.4);
+    box-shadow: 0 20px 60px rgba(0, 180, 216, 0.12);
+  }
+
+  .card-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0077b6, #00b4d8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .card-text {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  /* ── Process Steps ── */
+  .step-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .step-row:last-child {
+    border-bottom: none;
+  }
+
+  .step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #023e8a, #0077b6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .step-content h6 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 6px;
+  }
+
+  .step-content p {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  /* ── Vision Timeline ── */
+  .vision-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+  }
+
+  .vision-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #00b4d8;
+    margin-top: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.2);
+  }
+
+  .vision-line {
+    border-left: 2px dashed rgba(0, 180, 216, 0.25);
+    padding-left: 20px;
+    flex: 1;
+  }
+
+  .vision-line h6 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 6px;
+  }
+
+  .vision-line p {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  /* ── Alert ── */
+  .alert {
+    border-radius: 12px;
+    border: none;
+    font-size: 0.9rem;
+  }
+
+  /* ── Fade-in Animation ── */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .delay-1 {
+    animation-delay: 0.15s;
+  }
+
+  .delay-2 {
+    animation-delay: 0.3s;
+  }
+
+  .delay-3 {
+    animation-delay: 0.45s;
+  }
+</style>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="container mt-2 pt-5">
+  {% for message, category in messages %}
+  <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<!-- ══════════ HERO ══════════ -->
+<section class="about-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-7 fade-up">
+        <div class="hero-badge"><i class="fa-solid fa-circle-nodes"></i> AI-Powered Healthcare</div>
+        <h1 class="hero-title">
+          We Breathe<br><span>Innovation</span> into Healthcare
+        </h1>
+        <p class="hero-subtitle">
+          A team of passionate innovators dedicated to revolutionizing healthcare through
+          the power of artificial intelligence — combating pneumonia, a leading cause of
+          childhood mortality globally.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <div class="stat-pill">
+            <span class="num">95%+</span>
+            <span class="lbl">Accuracy</span>
+          </div>
+          <div class="stat-pill">
+            <span class="num">ResNet-152</span>
+            <span class="lbl">Architecture</span>
+          </div>
+          <div class="stat-pill">
+            <span class="num">AI-Powered</span>
+            <span class="lbl">Detection</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 fade-up delay-2 d-none d-lg-flex justify-content-center">
+        <div style="
+          width: 300px; height: 300px;
+          border-radius: 50%;
+          background: radial-gradient(circle at 35% 35%, rgba(0,180,216,0.3), rgba(2,62,138,0.6));
+          border: 2px solid rgba(0,180,216,0.3);
+          display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 0 80px rgba(0,180,216,0.2);
+        ">
+          <i class="fa-solid fa-lungs" style="font-size: 7rem; color: rgba(0,180,216,0.8);"></i>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHAT WE DO ══════════ -->
+<section class="about-section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+
+      <div class="col-lg-5 fade-up">
+        <p class="section-label">Our Technology</p>
+        <h2 class="section-title">What We Do</h2>
+        <p class="section-desc">
+          We leverage cutting-edge deep learning to analyze chest X-rays with unmatched
+          precision, delivering faster and more reliable diagnoses to healthcare professionals.
+        </p>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="glass-card mb-3 fade-up delay-1">
+          <div class="step-row">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <h6>Deep Learning Analysis</h6>
+              <p>We leverage a pre-trained ResNet-152 architecture to analyze chest X-ray images with surgical precision
+                using PyTorch.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <h6>Pattern Recognition</h6>
+              <p>Our system meticulously dissects X-ray images, identifying subtle patterns indicative of pneumonia with
+                unmatched accuracy.</p>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <h6>Faster Diagnosis</h6>
+              <p>Translating AI insights into faster and more accurate diagnoses, empowering healthcare professionals to
+                deliver life-saving treatment sooner.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY IT MATTERS ══════════ -->
+<section class="about-section alt-bg">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-label">Impact</p>
+      <h2 class="section-title">Why It Matters</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-up">
+        <div class="glass-card h-100 text-center">
+          <div class="card-icon mx-auto"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h5 class="card-title">Global Threat</h5>
+          <p class="card-text">Pneumonia claims countless lives every year, particularly amongst vulnerable populations
+            like young children and the elderly.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-1">
+        <div class="glass-card h-100 text-center">
+          <div class="card-icon mx-auto"><i class="fa-solid fa-clock"></i></div>
+          <h5 class="card-title">Early Detection</h5>
+          <p class="card-text">Early detection is crucial for effective treatment and significantly improved patient
+            outcomes and survival rates.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-2">
+        <div class="glass-card h-100 text-center">
+          <div class="card-icon mx-auto"><i class="fa-solid fa-shield-halved"></i></div>
+          <h5 class="card-title">Robust Solution</h5>
+          <p class="card-text">Our AI system offers a robust and efficient solution, potentially saving lives and
+            alleviating the burden on healthcare systems worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ OUR VISION ══════════ -->
+<section class="about-section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 fade-up">
+        <p class="section-label">Looking Ahead</p>
+        <h2 class="section-title">Beyond Accuracy:<br>Our Vision</h2>
+        <p class="section-desc">
+          We are committed to continuous improvement and striving to make our solution more
+          impactful, accessible, and seamlessly integrated into healthcare workflows.
+        </p>
+      </div>
+
+      <div class="col-lg-7 fade-up delay-1">
+        <div class="glass-card">
+          <div class="vision-item">
+            <div class="vision-dot mt-1"></div>
+            <div class="vision-line">
+              <h6>Enhanced Generalizability</h6>
+              <p>Enhance the generalizability of our model for broader applicability across diverse patient populations
+                and global datasets.</p>
+            </div>
+          </div>
+          <div class="vision-item">
+            <div class="vision-dot mt-1"></div>
+            <div class="vision-line">
+              <h6>Seamless Integration</h6>
+              <p>Integrate our solution seamlessly into existing healthcare workflows, fostering seamless adoption and
+                minimising disruption.</p>
+            </div>
+          </div>
+          <div class="vision-item" style="margin-bottom:0">
+            <div class="vision-dot mt-1"></div>
+            <div class="vision-line">
+              <h6>Real-Time Detection</h6>
+              <p>Explore possibilities for real-time pneumonia detection, enabling immediate intervention in critical
+                and emergency situations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

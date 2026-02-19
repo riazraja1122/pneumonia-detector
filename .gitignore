@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+myenv/
+venv/
+env/
+.venv/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Model files (too large for GitHub — host separately)
+model/*.onnx
+model/*.pt
+
+# Uploaded images (temporary)
+uploads/*
+!uploads/.gitkeep
+
+# Dataset (too large for GitHub)
+Dataset/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env

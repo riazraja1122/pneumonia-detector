@@ -1,0 +1,418 @@
+{% extends "base.html" %}
+{%block title%} Symptoms & Causes {% endblock %}
+
+{% block content %}
+
+<!-- Google Fonts -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+  rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0f1e;
+  }
+
+  /* ── Hero ── */
+  .sym-hero {
+    min-height: 72vh;
+    background: linear-gradient(135deg, rgba(10, 15, 30, 0.88) 0%, rgba(80, 0, 60, 0.5) 100%),
+    url('{{ image_path }}') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 130px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sym-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(168, 85, 247, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(168, 85, 247, 0.15);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    border-radius: 50px;
+    padding: 6px 18px;
+    color: #c084fc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.22;
+    margin-bottom: 18px;
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, #a855f7, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    max-width: 640px;
+  }
+
+  /* ── Section ── */
+  .sym-section {
+    padding: 80px 0;
+    background: #0a0f1e;
+  }
+
+  .sym-section.alt {
+    background: #0d1526;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #a855f7;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .section-desc {
+    font-size: 0.97rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.8;
+  }
+
+  /* ── Glass Card ── */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    padding: 30px 26px;
+    backdrop-filter: blur(14px);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(168, 85, 247, 0.35);
+    box-shadow: 0 18px 55px rgba(168, 85, 247, 0.12);
+  }
+
+  /* ── Symptom Grid Item ── */
+  .symptom-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .symptom-item:last-child {
+    border-bottom: none;
+  }
+
+  .sym-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .sym-text h6 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 4px;
+  }
+
+  .sym-text p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ── Cause Card ── */
+  .cause-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    padding: 30px 26px;
+    height: 100%;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .cause-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 20px 60px rgba(168, 85, 247, 0.12);
+  }
+
+  .cause-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 18px;
+  }
+
+  .cause-icon.bacteria {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+  }
+
+  .cause-icon.virus {
+    background: linear-gradient(135deg, #be185d, #ec4899);
+  }
+
+  .cause-icon.fungi {
+    background: linear-gradient(135deg, #065f46, #10b981);
+  }
+
+  .cause-card h5 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .cause-card p {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  /* ── Info Banner ── */
+  .info-banner {
+    background: linear-gradient(135deg, rgba(109, 40, 217, 0.25), rgba(168, 85, 247, 0.15));
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 20px;
+    padding: 30px 36px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .info-banner i {
+    font-size: 1.6rem;
+    color: #a855f7;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .info-banner p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  /* ── Animation ── */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .delay-1 {
+    animation-delay: 0.15s;
+  }
+
+  .delay-2 {
+    animation-delay: 0.3s;
+  }
+
+  .delay-3 {
+    animation-delay: 0.45s;
+  }
+</style>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="sym-hero">
+  <div class="container">
+    <div class="fade-up">
+      <p class="hero-badge"><i class="fa-solid fa-virus"></i> Medical Reference</p>
+      <h1 class="hero-title">Pneumonia:<br><span>Symptoms &amp; Causes</span></h1>
+      <p class="hero-desc">
+        Pneumonia is an infection that inflames the air sacs in one or both lungs — filled with
+        fluid or pus, causing cough, fever, chills, and difficulty breathing. Caused by bacteria,
+        viruses, or fungi, it can range from mild to life-threatening.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SYMPTOMS ══════════ -->
+<section class="sym-section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <div class="col-lg-5 fade-up">
+        <p class="section-label">Clinical Signs</p>
+        <h2 class="section-title">Recognising the Symptoms</h2>
+        <p class="section-desc">
+          Signs and symptoms vary from mild to severe depending on the germ type, age, and overall
+          health. Mild symptoms often resemble a cold or flu, but they last longer.
+        </p>
+        <div class="mt-4">
+          <div class="info-banner">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>Newborns and infants may show no obvious signs — watch for vomiting, fever, restlessness, or difficulty
+              breathing and eating.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7 fade-up delay-1">
+        <div class="glass-card">
+          <div class="symptom-item">
+            <div class="sym-icon"><i class="fa-solid fa-lungs"></i></div>
+            <div class="sym-text">
+              <h6>Chest Pain</h6>
+              <p>Sharp or stabbing chest pain when you breathe or cough.</p>
+            </div>
+          </div>
+          <div class="symptom-item">
+            <div class="sym-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="sym-text">
+              <h6>Confusion</h6>
+              <p>Changes in mental awareness, especially in adults age 65 and older.</p>
+            </div>
+          </div>
+          <div class="symptom-item">
+            <div class="sym-icon"><i class="fa-solid fa-head-side-cough"></i></div>
+            <div class="sym-text">
+              <h6>Persistent Cough</h6>
+              <p>Cough that may produce phlegm or pus-like mucus.</p>
+            </div>
+          </div>
+          <div class="symptom-item">
+            <div class="sym-icon"><i class="fa-solid fa-battery-quarter"></i></div>
+            <div class="sym-text">
+              <h6>Fatigue</h6>
+              <p>Overwhelming tiredness and lack of energy that does not improve with rest.</p>
+            </div>
+          </div>
+          <div class="symptom-item">
+            <div class="sym-icon"><i class="fa-solid fa-temperature-high"></i></div>
+            <div class="sym-text">
+              <h6>Fever &amp; Chills</h6>
+              <p>Fever, sweating, and shaking chills — or a lower-than-normal body temperature in older adults.</p>
+            </div>
+          </div>
+          <div class="symptom-item">
+            <div class="sym-icon"><i class="fa-solid fa-wind"></i></div>
+            <div class="sym-text">
+              <h6>Shortness of Breath</h6>
+              <p>Difficulty breathing even during routine activities or at rest.</p>
+            </div>
+          </div>
+          <div class="symptom-item">
+            <div class="sym-icon"><i class="fa-solid fa-face-dizzy"></i></div>
+            <div class="sym-text">
+              <h6>Nausea &amp; Vomiting</h6>
+              <p>Nausea, vomiting, or diarrhoea may accompany the respiratory symptoms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CAUSES ══════════ -->
+<section class="sym-section alt">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-label">Aetiology</p>
+      <h2 class="section-title">What Causes Pneumonia?</h2>
+      <p class="section-desc mx-auto" style="max-width:580px;">
+        Many germs can cause pneumonia. The most common are bacteria and viruses in the air we breathe.
+        Your body usually prevents these germs from infecting your lungs — but sometimes they overpower
+        your immune system, even if your health is generally good.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4 fade-up">
+        <div class="cause-card">
+          <div class="cause-icon bacteria"><i class="fa-solid fa-bacterium"></i></div>
+          <h5>Bacteria</h5>
+          <p>The most common cause of pneumonia in adults. The most frequent type is caused by
+            <em>Streptococcus pneumoniae</em>, yet many other bacteria strains can also be responsible.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-1">
+        <div class="cause-card">
+          <div class="cause-icon virus"><i class="fa-solid fa-virus"></i></div>
+          <h5>Viruses</h5>
+          <p>Influenza, respiratory syncytial virus (RSV), and rhinovirus can all cause viral pneumonia.
+            More common in young children and older adults with weaker immune responses.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-2">
+        <div class="cause-card">
+          <div class="cause-icon fungi"><i class="fa-solid fa-seedling"></i></div>
+          <h5>Fungi</h5>
+          <p>Fungal pneumonia primarily affects people with weakened immune systems — such as those
+            with HIV/AIDS or undergoing immunosuppressive therapies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
